@@ -524,11 +524,14 @@ export function mountStatusBar(engine, translator) {
   const profile = host.querySelector('[data-status="profile"]');
   const resolution = host.querySelector('[data-status="resolution"]');
   const preset = host.querySelector('[data-status="preset"]');
-  engine.on('stats', () => {
+  const updateStatus = () => {
     const stats = engine.stats();
     fps.textContent = `${stats.fps} fps`;
     resolution.textContent = `${stats.resolution[0]}×${stats.resolution[1]}`;
     preset.textContent = stats.preset.replace(/-/g, ' ').toUpperCase();
     profile.textContent = translator.t(`perf.${stats.profile}`);
-  });
+  };
+  updateStatus();
+  engine.on('profile', updateStatus);
+  engine.on('stats', updateStatus);
 }

@@ -26,6 +26,19 @@
           "value": "SAMEORIGIN"
         }
       ]
+    },
+    {
+      "source": "/api/:name",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ]
 }

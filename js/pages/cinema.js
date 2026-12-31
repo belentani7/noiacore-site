@@ -12,10 +12,10 @@ import { CinematicEngine } from '../core/engine.js';
 import { mountStatusBar, toast } from '../core/ui.js';
 
 const CHAPTERS = [
-  { at: 0.0, key: 'cinema.chapter1' },
-  { at: 0.28, key: 'cinema.chapter2' },
-  { at: 0.56, key: 'cinema.chapter3' },
-  { at: 0.8, key: 'cinema.chapter4' },
+  { at: 0.0, translation: 'cinema.chapter1' },
+  { at: 0.28, translation: 'cinema.chapter2' },
+  { at: 0.56, translation: 'cinema.chapter3' },
+  { at: 0.8, translation: 'cinema.chapter4' },
 ];
 
 const state = { engine: null, paused: false };
@@ -56,7 +56,7 @@ async function main() {
       const stats = engine.stats();
       const chapter = chapterFor(stats.progress);
       if (caption) {
-        const text = translator.t(chapter.key);
+        const text = translator.t(chapter.translation);
         if (caption.textContent !== text) {
           caption.textContent = text;
           caption.dataset.pulse = 'true';
@@ -95,6 +95,7 @@ async function main() {
     });
 
     const quality = q('quality');
+    if (quality) quality.value = engine.profile;
     quality?.addEventListener('change', () => {
       engine.setProfile(quality.value);
       toast(`${translator.t('perf.profile')}: ${quality.value}`);
