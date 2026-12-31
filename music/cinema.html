@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" data-mode="dark">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinema · BELENTANI MUSIC PROD.</title>
+<meta name="description" content="Una toma larga sobre agua negra: cuatro planos continuos, control de tiempo y perfiles de rendimiento medidos.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#020305">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/cinema.js"></script>
+</head>
+<body data-i18n-title="meta.cinema">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+<header class="shell" data-shell="header"></header>
+<nav class="subnav" data-shell="music-nav" aria-label="Secciones de la división musical"></nav>
+
+<main id="main" tabindex="-1" class="page">
+  <header class="page-head">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="cinema.kicker">Instrumento 05 · toma única</span></p>
+    <h1 data-i18n="cinema.title">Cinema</h1>
+    <p class="lead" data-i18n="cinema.lead">Setenta y dos segundos de cámara continua en cuatro planos. Sin cortes, sin fundidos: el mismo motor, con el tiempo como único guion.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="player-title">
+    <div class="panel-head">
+      <h2 id="player-title" data-i18n="cinema.player">Reproductor</h2>
+      <label class="nc-slider-label" for="quality" data-i18n="perf.profile">Perfil</label>
+      <select id="quality" data-el="quality" class="chip">
+        <option value="eco">ECO</option>
+        <option value="balanced" selected>BALANCED</option>
+        <option value="cinema">CINEMA</option>
+      </select>
+    </div>
+    <div class="stage" data-stage>
+      <canvas class="stage-canvas" data-el="canvas" aria-label="Toma continua sobre agua negra" role="img"></canvas>
+    </div>
+    <p class="cinema-caption" data-el="caption" data-i18n="cinema.chapter1">Aproximación: la cámara desciende sobre el agua negra.</p>
+    <div class="timeline-row">
+      <button type="button" class="btn" data-el="toggle" aria-pressed="false" data-i18n="cinema.pause">Pausa</button>
+      <input type="range" data-el="timeline" min="0" max="1000" value="0" step="1" data-i18n-attr="aria-label=cinema.timeline">
+      <span class="clock" data-el="clock">00:00</span>
+    </div>
+    <p class="note" data-i18n="cinema.keys">Teclado: espacio pausa o reanuda, flechas mueven el plano.</p>
+  </section>
+</main>
+
+<div class="status" data-shell="status" role="status" aria-live="off"></div>
+<footer class="shell footer" data-shell="footer"></footer>
+</body>
+</html>

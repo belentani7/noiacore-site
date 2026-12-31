@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es" data-mode="dark">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinematic Studio · BELENTANI MUSIC PROD.</title>
+<meta name="description" content="Dirección de escena: cámara, focal virtual, luces, atmósfera, paletas, semillas reproducibles y captura de fotograma en 16:9, 9:16, 1:1 y 21:9.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#020305">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/studio.js"></script>
+</head>
+<body data-i18n-title="meta.studio">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+<header class="shell" data-shell="header"></header>
+<nav class="subnav" data-shell="music-nav" aria-label="Secciones de la división musical"></nav>
+
+<main id="main" tabindex="-1" class="page">
+  <header class="page-head">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="studio.kicker">Instrumento 04 · dirección</span></p>
+    <h1 data-i18n="studio.title">Cinematic Studio</h1>
+    <p class="lead" data-i18n="studio.lead">Un plató de una sola escena: cámara, focal, luces, atmósfera y semilla. La misma semilla y el mismo progreso dan el mismo fotograma, que es lo único que permite corregir un plano sin perderlo.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="stage-title">
+    <div class="panel-head">
+      <h2 id="stage-title" data-i18n="visualizer.stage">Escena</h2>
+      <span class="tag" data-el="seed-readout">2027</span>
+    </div>
+    <div class="stage" data-stage>
+      <canvas class="stage-canvas" data-el="canvas" aria-label="Escena dirigible del estudio cinematográfico" role="img"></canvas>
+    </div>
+    <div class="transport">
+      <button type="button" class="btn btn-primary" data-el="capture" data-i18n="studio.capture">Capturar fotograma</button>
+      <button type="button" class="btn" data-el="record" aria-pressed="false" data-i18n="studio.record">Grabar vídeo</button>
+      <button type="button" class="btn" data-el="seed" data-i18n="studio.newSeed">Nueva semilla</button>
+      <button type="button" class="btn" data-el="4k" data-i18n="studio.4k">Intentar 4K</button>
+      <button type="button" class="btn btn-ghost" data-el="send-to-lab" data-i18n="studio.send">Guardar escena</button>
+    </div>
+    <p class="note" data-i18n="studio.exportNote">La captura PNG es la resolución real del lienzo. El vídeo depende de MediaRecorder y de que el equipo codifique en tiempo real: si no puede, lo dice. El 4K solo se habilita cuando el motor ya supera 50 fps medidos.</p>
+  </section>
+
+  <div class="layout-instrument">
+    <div class="stack">
+      <section class="panel" aria-labelledby="cam-title">
+        <div class="panel-head">
+          <h2 id="cam-title" data-i18n="studio.camera">Cámara</h2>
+          <span class="tag" data-i18n="studio.virtual">virtual</span>
+        </div>
+        <div data-el="camera-controls"></div>
+      </section>
+      <section class="panel" aria-labelledby="light-title">
+        <div class="panel-head">
+          <h2 id="light-title" data-i18n="studio.lights">Luces y óptica</h2>
+        </div>
+        <div data-el="light-controls"></div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="panel" aria-labelledby="atm-title">
+        <div class="panel-head">
+          <h2 id="atm-title" data-i18n="studio.atmosphere">Atmósfera</h2>
+        </div>
+        <div data-el="atmosphere-controls"></div>
+      </section>
+      <section class="panel" aria-labelledby="look-title">
+        <div class="panel-head">
+          <h2 id="look-title" data-i18n="studio.look">Aspecto</h2>
+        </div>
+        <p class="nc-slider-label" data-i18n="studio.palette">Paletas</p>
+        <div class="chip-row" data-el="palettes"></div>
+        <p class="nc-slider-label" data-i18n="studio.aspect">Relación de aspecto</p>
+        <div class="chip-row" data-el="aspects"></div>
+        <p class="nc-slider-label" data-i18n="visualizer.presets">Presets</p>
+        <div class="chip-row" data-el="presets"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="status" data-shell="status" role="status" aria-live="off"></div>
+<footer class="shell footer" data-shell="footer"></footer>
+</body>
+</html>

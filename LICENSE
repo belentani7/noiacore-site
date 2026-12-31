@@ -1,0 +1,40 @@
+LICENCIA PROPIETARIA · NOIACORE LAB
+Copyright (c) 2026 NOIACORE.COM · LAB y BELENTANI MUSIC PROD.
+Todos los derechos reservados.
+
+1. OBJETO
+Esta licencia cubre el código fuente, los textos, el sistema de diseño, los
+tokens, la escena generativa, la documentación y los archivos de este
+repositorio (en adelante, «el Software»).
+
+2. DERECHOS CONCEDIDOS
+No se concede ningún derecho de uso, copia, modificación, distribución,
+subliquidación, fork, despliegue público ni explotación comercial del Software,
+salvo autorización escrita y explícita del titular.
+
+3. CÓDIGO ABIERTO DE TERCEROS
+El Software no incorpora dependencias de terceros: la aplicación que llega al
+navegador se compone de módulos propios. Las especificaciones del W3C que se
+citan (Web Audio API, WebGL 2.0, HTML) se referencian como documentación y no
+como código licenciado.
+
+4. LIMITACIÓN
+Ningún código que se ejecuta en el navegador puede protegerse por completo
+contra la copia. Esta licencia no promete lo imposible: establece lo que se
+puede exigir. El titular no publica credenciales, claves privadas ni masters
+musicales en este repositorio.
+
+5. GARANTÍAS
+El Software se ofrece «tal cual», sin garantía de ningún tipo, expresa o
+implícita, incluidas las de comerciabilidad o adecuación a un fin concreto.
+
+6. CONTACTO
+Para solicitar permiso, licencia o colaboración: el canal de contacto indicado
+en la entrega de la release.
+
+---
+PROPRIETARY LICENSE · NOIACORE LAB (English summary)
+All rights reserved. No right to use, copy, modify, distribute, fork or deploy
+this software is granted without prior written permission from the copyright
+holder. The software is provided "as is", without warranty of any kind. No
+credentials, private keys or music masters are published in this repository.

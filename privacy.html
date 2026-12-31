@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" data-mode="dark">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · NOIACORE.COM</title>
+<meta name="description" content="Política de privacidad de NOIACORE LAB: procesado local de audio, sin rastreadores, sin cuentas y sin subida de archivos.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#020305">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/static.js"></script>
+</head>
+<body data-i18n-title="meta.privacy">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+<header class="shell" data-shell="header"></header>
+<main id="main" tabindex="-1" class="page">
+  <header class="page-head">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="privacy.kicker">Datos mínimos</span></p>
+    <h1 data-i18n="privacy.title">Privacidad</h1>
+    <p class="lead" data-i18n="privacy.lead">Esta plataforma no tiene cuentas, ni analítica de terceros, ni cookies de seguimiento. El audio que cargas se procesa en tu equipo.</p>
+  </header>
+  <section class="panel">
+    <div class="prose">
+      <h2 data-i18n="privacy.h1">Qué se procesa</h2>
+      <p data-i18n="privacy.p1">Los archivos de audio se abren con la API de ficheros del navegador y se decodifican en memoria con Web Audio. No se envían al servidor: las páginas de instrumentos no contienen ninguna petición de subida.</p>
+      <h2 data-i18n="privacy.h2">Qué se guarda</h2>
+      <p data-i18n="privacy.p2">Solo dos cosas, en el almacenamiento local de tu navegador: el idioma elegido y, si pulsas «Guardar escena» en el estudio, los parámetros de esa escena. Puedes borrarlas limpiando los datos del sitio.</p>
+      <h2 data-i18n="privacy.h3">Qué no se hace</h2>
+      <ul>
+        <li data-i18n="privacy.li1">No hay cookies de terceros ni rastreadores.</li>
+        <li data-i18n="privacy.li2">No hay perfilado de usuarios ni publicidad.</li>
+        <li data-i18n="privacy.li3">No se sube audio privado sin consentimiento explícito; de hecho, no hay forma de subirlo.</li>
+        <li data-i18n="privacy.li4">No se pide micrófono: el permiso está bloqueado en la cabecera de seguridad.</li>
+      </ul>
+      <h2 data-i18n="privacy.h4">Registros del servidor</h2>
+      <p data-i18n="privacy.p4">El servidor no escribe registros de acceso con dirección IP. El limitador de tasa mantiene un contador en memoria que se descarta al reiniciar y no se persiste.</p>
+      <h2 data-i18n="privacy.h5">Contacto</h2>
+      <p data-i18n="privacy.p5">Para cualquier cuestión sobre datos, utiliza el canal de contacto que acompaña a la entrega de la release. No se publica una dirección en esta página para no exponerla a recolectores.</p>
+    </div>
+  </section>
+</main>
+<div class="status" data-shell="status" role="status" aria-live="off"></div>
+<footer class="shell footer" data-shell="footer"></footer>
+</body>
+</html>

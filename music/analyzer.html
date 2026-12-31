@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es" data-mode="dark">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acoustic Intelligence · BELENTANI MUSIC PROD.</title>
+<meta name="description" content="Motor de inteligencia acústica: FFT, espectrograma, RMS, pico, crest factor, correlación estéreo y estimación declarada de tempo.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#020305">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/analyzer.js"></script>
+</head>
+<body data-i18n-title="meta.analyzer">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+<header class="shell" data-shell="header"></header>
+<nav class="subnav" data-shell="music-nav" aria-label="Secciones de la división musical"></nav>
+
+<main id="main" tabindex="-1" class="page">
+  <header class="page-head">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="analyzer.kicker">Instrumento 02 · medición</span></p>
+    <h1 data-i18n="analyzer.title">Acoustic Intelligence</h1>
+    <p class="lead" data-i18n="analyzer.lead">Lo que se mide se declara medido; lo que se estima se declara aproximado; lo que no existe no se muestra. El tempo es una estimación por flujo espectral, no un beat tracker validado.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="load-title">
+    <div class="panel-head">
+      <h2 id="load-title" data-i18n="spatial.source">Fuente</h2>
+      <span class="tag" data-i18n="spatial.local">local · sin red</span>
+    </div>
+    <div class="transport">
+      <label class="btn" for="file"><span data-i18n="spatial.choose">Elegir archivo de audio</span>
+        <input id="file" data-el="file" class="file-input visually-hidden" type="file" accept="audio/*">
+      </label>
+      <button type="button" class="btn btn-primary" data-el="play" aria-pressed="false" data-i18n="spatial.play">Reproducir</button>
+      <span class="time" data-el="time">0:00</span>
+    </div>
+    <div data-el="summary" hidden></div>
+    <p class="note" data-i18n="analyzer.noUpload">El archivo se decodifica en memoria. No hay ninguna petición de subida en esta página ni en su módulo.</p>
+  </section>
+
+  <div class="layout-instrument">
+    <div class="stack">
+      <section class="panel" aria-labelledby="view-title">
+        <div class="panel-head">
+          <h2 id="view-title" data-i18n="analyzer.views">Vistas</h2>
+          <span class="tag">FFT 2048</span>
+        </div>
+        <canvas class="data-canvas" data-el="spectrum" aria-hidden="true" role="presentation"></canvas>
+        <canvas class="data-canvas" data-el="spectrogram" aria-hidden="true" role="presentation"></canvas>
+        <canvas class="data-canvas" data-el="wave" aria-hidden="true" role="presentation"></canvas>
+        <div data-el="rms-meter"></div>
+        <p class="small" data-i18n="analyzer.viewsNote">Del espectro al espectrograma: columna derecha, tiempo real; eje vertical, frecuencia en escala comprimida.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="bands-title">
+        <div class="panel-head">
+          <h2 id="bands-title" data-i18n="analyzer.bandsTitle">Bandas</h2>
+          <span class="tag" data-i18n="meter.measured">medido</span>
+        </div>
+        <div data-el="bands"></div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="panel" aria-labelledby="met-title">
+        <div class="panel-head">
+          <h2 id="met-title" data-i18n="analyzer.metrics">Métricas</h2>
+          <span class="tag" data-i18n="analyzer.perFrame">por cuadro</span>
+        </div>
+        <div data-el="metrics" data-lang="es"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="status" data-shell="status" role="status" aria-live="off"></div>
+<footer class="shell footer" data-shell="footer"></footer>
+</body>
+</html>

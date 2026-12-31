@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" data-mode="dark">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Engine · BELENTANI MUSIC PROD.</title>
+<meta name="description" content="Seis presets visuales alimentados por datos reales del motor acústico: BLACK WATER, GRAVITY, STELLAR CORE, SILVER FREQUENCIES, EVENT HORIZON, THE TRIUMPH OF LIGHT.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#020305">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/visualizer.js"></script>
+</head>
+<body data-i18n-title="meta.visualizer">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+<header class="shell" data-shell="header"></header>
+<nav class="subnav" data-shell="music-nav" aria-label="Secciones de la división musical"></nav>
+
+<main id="main" tabindex="-1" class="page">
+  <header class="page-head">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="visualizer.kicker">Instrumento 03 · imagen</span></p>
+    <h1 data-i18n="visualizer.title">Visual Engine</h1>
+    <p class="lead" data-i18n="visualizer.lead">Cada preset decide qué mide la imagen: energía, graves, agudos o dinámica. Sin señal no hay espectáculo, así que si no cargas nada se usa una señal de prueba sintética, anunciada como tal.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="stage-title">
+    <div class="panel-head">
+      <h2 id="stage-title" data-i18n="visualizer.stage">Escena</h2>
+      <span class="tag" data-el="source">—</span>
+    </div>
+    <div class="viewer">
+      <div class="stage" data-stage>
+        <canvas class="stage-canvas" data-el="canvas" aria-label="Escena generativa reactiva al audio" role="img"></canvas>
+      </div>
+      <div class="timeline-row">
+        <span class="energy-readout" data-el="energy">0 %</span>
+        <span class="small" data-i18n="visualizer.energyNote">Energía medida sobre la señal (RMS normalizado).</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout-instrument">
+    <section class="panel" aria-labelledby="pres-title">
+      <div class="panel-head">
+        <h2 id="pres-title" data-i18n="visualizer.presets">Presets</h2>
+        <span class="tag" data-el="preset-name">BLACK WATER</span>
+      </div>
+      <div class="preset-grid" data-el="presets"></div>
+      <div class="transport">
+        <label class="btn" for="file"><span data-i18n="spatial.choose">Elegir archivo de audio</span>
+          <input id="file" data-el="file" class="file-input visually-hidden" type="file" accept="audio/*">
+        </label>
+        <button type="button" class="chip" data-el="test-signal" aria-pressed="false" data-i18n="visualizer.testSignal">Señal de prueba</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="ctl-title">
+      <div class="panel-head">
+        <h2 id="ctl-title" data-i18n="visualizer.controls">Controles</h2>
+      </div>
+      <div data-el="controls"></div>
+    </section>
+  </div>
+</main>
+
+<div class="status" data-shell="status" role="status" aria-live="off"></div>
+<footer class="shell footer" data-shell="footer"></footer>
+</body>
+</html>

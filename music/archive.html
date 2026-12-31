@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" data-mode="dark">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Archive · BELENTANI MUSIC PROD.</title>
+<meta name="description" content="Archivo musical con fuentes declaradas y estado real de producción. Sin fechas, premios ni certificaciones inventadas.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#020305">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/archive.js"></script>
+</head>
+<body data-i18n-title="meta.archive">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+<header class="shell" data-shell="header"></header>
+<nav class="subnav" data-shell="music-nav" aria-label="Secciones de la división musical"></nav>
+
+<main id="main" tabindex="-1" class="page">
+  <header class="page-head">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="archive.kicker">Archivo · fuentes declaradas</span></p>
+    <h1 data-i18n="archive.title">Music Archive</h1>
+    <p class="lead" data-i18n="archive.lead">Cada pieza aparece con el documento del que procede y su estado real. No hay fechas de lanzamiento, premios ni certificaciones porque no se van a inventar para llenar una ficha.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="arch-title">
+    <div class="panel-head">
+      <h2 id="arch-title" data-i18n="archive.catalogue">Catálogo</h2>
+      <span class="tag"><span data-el="count">0</span> <span data-i18n="archive.pieces">piezas</span></span>
+    </div>
+    <div class="search-row">
+      <input type="search" data-el="search" data-i18n-attr="placeholder=archive.search;aria-label=archive.search">
+      <div class="chip-row" data-el="eras" aria-label="Eras"></div>
+    </div>
+    <div class="track-grid" data-el="tracks"></div>
+    <p class="note" data-el="policy"></p>
+  </section>
+</main>
+
+<div class="status" data-shell="status" role="status" aria-live="off"></div>
+<footer class="shell footer" data-shell="footer"></footer>
+</body>
+</html>

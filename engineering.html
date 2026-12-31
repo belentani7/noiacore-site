@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es" data-mode="dark">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering · NOIACORE.COM</title>
+<meta name="description" content="Decisiones de arquitectura, rendimiento medido y protocolo de release de NOIACORE LAB.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#020305">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/static.js"></script>
+</head>
+<body data-i18n-title="meta.engineering">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+<header class="shell" data-shell="header"></header>
+
+<main id="main" tabindex="-1" class="page">
+  <header class="page-head">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="engineering.kicker">Arquitectura auditable</span></p>
+    <h1 data-i18n="engineering.title">Engineering</h1>
+    <p class="lead" data-i18n="engineering.lead">Todo lo que sigue se puede comprobar con el código y con el informe de auditoría que acompaña a la release. Nada de esta página es una aspiración: es lo que hay.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="stack-title">
+    <div class="panel-head"><h2 id="stack-title" data-i18n="engineering.stack">Pila</h2></div>
+    <table class="table">
+      <thead>
+        <tr><th scope="col" data-i18n="engineering.colLayer">Capa</th><th scope="col" data-i18n="engineering.colWhat">Qué es</th><th scope="col" data-i18n="engineering.colWhy">Por qué</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">HTTP</th><td data-i18n="engineering.stack.http">Servidor propio sobre la biblioteca estándar de Python</td><td data-i18n="engineering.stack.httpWhy">Rutas limpias, CSP y límite de tasa sin dependencias que auditar</td></tr>
+        <tr><th scope="row">Cliente</th><td data-i18n="engineering.stack.client">Módulos ES nativos, sin bundler</td><td data-i18n="engineering.stack.clientWhy">El código auditado es el código ejecutado</td></tr>
+        <tr><th scope="row">3D</th><td data-i18n="engineering.stack.gfx">WebGL2 con cuatro pasadas</td><td data-i18n="engineering.stack.gfxWhy">Escena analítica: sin mallas que cargar, coste predecible</td></tr>
+        <tr><th scope="row">Audio</th><td data-i18n="engineering.stack.audio">Web Audio: PannerNode, ConvolverNode, OfflineAudioContext</td><td data-i18n="engineering.stack.audioWhy">Procesado local, exportación sin servidor</td></tr>
+        <tr><th scope="row" data-i18n="engineering.stack.tokens">Diseño</th><td data-i18n="engineering.stack.tokensWhat">43 tokens generados desde tokens.json</td><td data-i18n="engineering.stack.tokensWhy">Contraste medido en cada compilación, sin colores en crudo</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel" aria-labelledby="perf-title">
+    <div class="panel-head">
+      <h2 id="perf-title" data-i18n="engineering.perf">Rendimiento</h2>
+      <span class="tag" data-i18n="engineering.measuredLive">medido en vivo</span>
+    </div>
+    <div class="prose">
+      <p data-i18n="engineering.perf1">La resolución interna se ajusta con la mediana de 45 cuadros: si el equipo baja de 34 fps, se reduce la escala; si supera 57, se recupera. El perfil ECO dibuja al 55 % y el perfil CINEMA al 100 %, con techo ampliado.</p>
+      <p data-i18n="engineering.perf2">La barra de estado muestra fps, resolución efectiva y preset, siempre en valores medidos. Cuando la pestaña se oculta, el bucle se detiene; al volver, se reanuda.</p>
+      <ul>
+        <li data-i18n="engineering.perfLi1">Pérdida de contexto WebGL: se captura el evento, se pausa el bucle y se reconstruyen texturas al restaurar.</li>
+        <li data-i18n="engineering.perfLi2">Movimiento reducido: sin animación de cámara y con perfil ECO.</li>
+        <li data-i18n="engineering.perfLi3">Sin WebGL2: alternativa estática con la misma jerarquía de texto.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="rel-title">
+    <div class="panel-head"><h2 id="rel-title" data-i18n="engineering.release">Protocolo de release</h2></div>
+    <div class="prose">
+      <ol class="small">
+        <li data-i18n="engineering.rel1">Comprobación de tipos y sintaxis de todos los módulos.</li>
+        <li data-i18n="engineering.rel2">Pruebas unitarias del servidor, catálogo, i18n y activos web.</li>
+        <li data-i18n="engineering.rel3">Contraste de los pares declarados y ausencia de colores en crudo.</li>
+        <li data-i18n="engineering.rel4">Recorrido real en navegador: enlaces, foco, consola limpia, desbordamiento horizontal.</li>
+        <li data-i18n="engineering.rel5">Escaneo de secretos y de URLs externas en el código servido.</li>
+        <li data-i18n="engineering.rel6">Evidencias atadas al SHA del commit, no a una fecha.</li>
+      </ol>
+      <p class="small" data-i18n="engineering.rel7">Si una comprobación falla, no se declara la release. Este párrafo existe para que se pueda exigir.</p>
+    </div>
+  </section>
+</main>
+
+<div class="status" data-shell="status" role="status" aria-live="off"></div>
+<footer class="shell footer" data-shell="footer"></footer>
+</body>
+</html>

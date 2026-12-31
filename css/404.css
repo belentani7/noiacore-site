@@ -1,0 +1,55 @@
+/* Página 404 del artefacto estático: mínimo, sin dependencias. */
+.notfound {
+  display: grid;
+  gap: 18px;
+  align-content: center;
+  min-block-size: 100vh;
+  padding: clamp(24px, 8vw, 96px);
+  max-inline-size: 720px;
+}
+
+.notfound-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.notfound-title {
+  font-family: var(--font-serif);
+  font-size: clamp(64px, 18vw, 148px);
+  line-height: 0.9;
+  color: var(--white);
+}
+
+.notfound-lead {
+  color: var(--ink-2);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.notfound-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--rule);
+}
+
+.notfound-nav a {
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.notfound-nav a:hover,
+.notfound-nav a:focus-visible {
+  border-color: var(--line-focus);
+  color: var(--white);
+}

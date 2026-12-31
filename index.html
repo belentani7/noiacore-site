@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es" data-mode="dark">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOIACORE.COM · LAB</title>
+<meta name="description" content="NOIACORE LAB: laboratorio de ingeniería creativa, audio espacial y experimentación audiovisual. Primera división: BELENTANI MUSIC PROD.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#020305">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/home.js"></script>
+</head>
+<body data-i18n-title="meta.home">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+<header class="shell" data-shell="header"></header>
+
+<main id="main" tabindex="-1">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="stage" data-stage>
+      <canvas class="stage-canvas" aria-hidden="true" role="presentation"></canvas>
+      <div class="stage-veil" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="hero.kicker">Laboratorio matriz · release 1.0</span></p>
+      <h1 id="hero-title" class="hero-title">
+        <span class="hero-line">NOIACORE<span class="hero-dot">.COM</span></span>
+        <span class="hero-line hero-line-sub">LAB</span>
+      </h1>
+      <p class="hero-lead" data-i18n="hero.lead">Ingeniería creativa, audio espacial y experimentación audiovisual. Una matriz, no una portada.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/lab" data-i18n="hero.cta.enter">Entrar al laboratorio</a>
+        <a class="btn" href="/music" data-i18n="hero.cta.music">BELENTANI MUSIC PROD.</a>
+        <button class="btn btn-ghost" type="button" data-fallback-2d data-i18n="hero.static">Versión estática</button>
+      </div>
+      <p class="hero-note" data-i18n="hero.introNote">La intro se puede saltar: el botón está en el primer plano y la navegación funciona siempre.</p>
+    </div>
+
+    <div class="intro" data-intro role="region" aria-labelledby="intro-label">
+      <p id="intro-label" class="intro-label" data-i18n="hero.introLabel">Aproximación sobre agua negra</p>
+      <button type="button" class="btn btn-primary intro-skip" data-skip data-i18n="hero.skip">Saltar intro</button>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="divisions-title">
+    <header class="band-head">
+      <h2 id="divisions-title" data-i18n="home.divisions.title">Divisiones</h2>
+      <p class="band-lead" data-i18n="home.divisions.lead">La matriz no se reconstruye al añadir un producto: cada división cuelga de la misma infraestructura.</p>
+    </header>
+    <div class="grid-divisions" data-divisions>
+      <p class="small" data-i18n="common.loading">Cargando…</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="modules-title">
+    <header class="band-head">
+      <h2 id="modules-title" data-i18n="home.modules.title">Módulos de esta release</h2>
+      <p class="band-lead" data-i18n="home.modules.lead">Lo que funciona, lo que es experimental y lo que todavía no existe, sin mezclarlo.</p>
+    </header>
+    <div class="module-list" data-modules></div>
+  </section>
+
+  <section class="band band-identity" aria-labelledby="identity-title">
+    <header class="band-head">
+      <h2 id="identity-title" data-i18n="home.identity.title">Identidad</h2>
+    </header>
+    <div class="identity-grid">
+      <div class="identity-copy">
+        <p data-i18n="home.identity.p1">Negro profundo, agua negra, arquitectura gravitacional, plata y geometría precisa. Un haz vertical de luz y una forma translúcida a la izquierda: la luz es el sujeto, no el adorno.</p>
+        <p data-i18n="home.identity.p2">NOIACORE es la matriz: motor, plataforma, sistema de diseño y servicios. BELENTANI MUSIC PROD. es su primera división creativa. No son intercambiables y la interfaz nunca las confunde.</p>
+        <p data-i18n="home.identity.p3">El texto siempre se lee sobre la escena: ninguna frase de marca queda tapada por un destello, ni en movimiento reducido, ni en móvil.</p>
+      </div>
+      <div class="palette" role="list" aria-label="Paleta canónica">
+        <span class="swatch-chip tone-black" role="listitem" data-i18n-attr="title=palette.black"></span>
+        <span class="swatch-chip tone-obsidian" role="listitem" data-i18n-attr="title=palette.obsidian"></span>
+        <span class="swatch-chip tone-deep" role="listitem" data-i18n-attr="title=palette.deepSpace"></span>
+        <span class="swatch-chip tone-blue" role="listitem" data-i18n-attr="title=palette.blue"></span>
+        <span class="swatch-chip tone-platinum" role="listitem" data-i18n-attr="title=palette.platinum"></span>
+        <span class="swatch-chip tone-white" role="listitem" data-i18n-attr="title=palette.white"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-quote" aria-labelledby="claim-title">
+    <h2 id="claim-title" class="quote" data-i18n="brand.claim">Inteligência silenciosa. Tecnologia essencial.</h2>
+    <p class="quote-sub">BELENTANI MUSIC PROD. — <span class="quote-mark">Sound isn't the limit yet.</span> <span class="quote-mark">8 dimensions and rising.</span></p>
+    <p class="small" data-i18n="brand.claimNote">«8 dimensions and rising» es una identidad artística: no describe ocho dimensiones físicas demostradas.</p>
+  </section>
+
+</main>
+
+<div class="status" data-shell="status" role="status" aria-live="off"></div>
+<footer class="shell footer" data-shell="footer"></footer>
+</body>
+</html>

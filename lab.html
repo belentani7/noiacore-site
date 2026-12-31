@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es" data-mode="dark">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab · NOIACORE.COM</title>
+<meta name="description" content="El laboratorio matriz de NOIACORE: motor cinematográfico, plataforma, sistema de diseño y servicios de audio.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#020305">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/lab.js"></script>
+</head>
+<body data-i18n-title="meta.lab">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+<header class="shell" data-shell="header"></header>
+
+<main id="main" tabindex="-1" class="page">
+  <header class="page-head">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="lab.kicker">Matriz · release 1.0</span></p>
+    <h1 data-i18n="lab.title">Laboratorio</h1>
+    <p class="lead" data-i18n="lab.lead">Cuatro divisiones comparten una sola base técnica: motor, plataforma, analítica y protocolo de release. Lo que no existe se marca como futuro, no se disfraza de producto.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="div-title">
+    <div class="panel-head">
+      <h2 id="div-title" data-i18n="lab.divisions">Divisiones</h2>
+      <span class="tag" data-i18n="lab.live">estado real</span>
+    </div>
+    <div class="grid-divisions" data-divisions>
+      <p class="small" data-i18n="common.loading">Cargando…</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="mod-title">
+    <div class="panel-head">
+      <h2 id="mod-title" data-i18n="lab.modules">Módulos</h2>
+      <span class="tag" data-i18n="lab.measured">medido, no prometido</span>
+    </div>
+    <table class="table">
+      <caption class="visually-hidden" data-i18n="lab.modulesCaption">Módulos con su estado y su medición</caption>
+      <thead>
+        <tr>
+          <th scope="col" data-i18n="lab.colModule">Módulo</th>
+          <th scope="col" data-i18n="lab.colSummary">Qué hace</th>
+          <th scope="col" data-i18n="lab.colMeasured">Qué está medido</th>
+          <th scope="col" data-i18n="lab.colStatus">Estado</th>
+        </tr>
+      </thead>
+      <tbody data-module-table>
+        <tr><td colspan="4" class="small" data-i18n="common.loading">Cargando…</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel" aria-labelledby="arch-title">
+    <div class="panel-head">
+      <h2 id="arch-title" data-i18n="lab.architecture">Arquitectura de la plataforma</h2>
+    </div>
+    <div class="prose">
+      <p data-i18n="lab.arch.p1">La plataforma se sirve desde un único proceso sin dependencias externas: estáticos con cabeceras estrictas, rutas limpias y una API de solo lectura con limitación de tasa. La política de seguridad se declara en cada respuesta, no en un documento aparte.</p>
+      <p data-i18n="lab.arch.p2">El navegador recibe módulos ES nativos. No hay bundler, ni paso de compilación, ni lockfile que pueda derivar: el mismo código que se audita es el que se ejecuta.</p>
+      <ul>
+        <li data-i18n="lab.arch.li1">Motor WebGL2 con resolución dinámica y caída a una alternativa estática.</li>
+        <li data-i18n="lab.arch.li2">Motor acústico con AnalyserNode y métricas declaradas como medidas o aproximadas.</li>
+        <li data-i18n="lab.arch.li3">Spatial Audio Lab: cadena HRTF, convolución sintética y exportación WAV local.</li>
+        <li data-i18n="lab.arch.li4">Sistema de diseño con tokens generados y contraste medido en cada compilación.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="status" data-shell="status" role="status" aria-live="off"></div>
+<footer class="shell footer" data-shell="footer"></footer>
+</body>
+</html>

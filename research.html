@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es" data-mode="dark">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · NOIACORE.COM</title>
+<meta name="description" content="Notas de investigación con su límite declarado: lo medido, lo aproximado y lo experimental, cada uno en su casilla.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#020305">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/research.js"></script>
+</head>
+<body data-i18n-title="meta.research">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+<header class="shell" data-shell="header"></header>
+
+<main id="main" tabindex="-1" class="page">
+  <header class="page-head">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="research.kicker">Método antes que efecto</span></p>
+    <h1 data-i18n="research.title">Research</h1>
+    <p class="lead" data-i18n="research.lead">Cada técnica implementada se publica con la etiqueta de lo que es: medido, aproximado o experimental. Una nota sin límite declarado no entra en esta página.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="notes-title">
+    <div class="panel-head">
+      <h2 id="notes-title" data-i18n="research.notes">Notas</h2>
+      <span class="tag" data-i18n="research.release">release 1.0</span>
+    </div>
+    <div class="stack" data-el="notes">
+      <p class="small" data-i18n="common.loading">Cargando…</p>
+    </div>
+  </section>
+
+  <section class="panel panel-spaced" aria-labelledby="limits-title">
+    <div class="panel-head">
+      <h2 id="limits-title" data-i18n="research.limits">Límites de la release</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li data-i18n="research.limit1">No hay análisis LUFS: falta la curva K-weighting completa. Se muestra RMS y crest factor medidos, y se declara la ausencia.</li>
+        <li data-i18n="research.limit2">El tempo es una estimación por flujo espectral y puede fallar en material rubato o con percusión escasa.</li>
+        <li data-i18n="research.limit3">La reverberación es sintética: no reproduce una sala concreta.</li>
+        <li data-i18n="research.limit4">No se garantiza ningún número de fps: se mide y se muestra el valor real.</li>
+        <li data-i18n="research.limit5">«8 dimensions and rising» es identidad artística, no una afirmación física.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="status" data-shell="status" role="status" aria-live="off"></div>
+<footer class="shell footer" data-shell="footer"></footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es" data-mode="dark">
+<head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial Audio Lab · BELENTANI MUSIC PROD.</title>
+<meta name="description" content="Laboratorio de audio espacial en el navegador: HRTF, anchura estéreo, convolución, automatización y exportación WAV. Sin subir archivos.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#020305">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/pages/spatial.js"></script>
+</head>
+<body data-i18n-title="meta.spatial">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+<header class="shell" data-shell="header"></header>
+<nav class="subnav" data-shell="music-nav" aria-label="Secciones de la división musical"></nav>
+
+<main id="main" tabindex="-1" class="page">
+  <header class="page-head">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="spatial.kicker">Instrumento 01 · cadena de audio</span></p>
+    <h1 data-i18n="spatial.title">Spatial Audio Lab</h1>
+    <p class="lead" data-i18n="spatial.lead">Coloca una señal en el espacio, mide lo que ocurre y exporta el resultado. Todo se procesa en este equipo con Web Audio; el archivo no sale de aquí.</p>
+  </header>
+
+  <div class="layout-instrument">
+    <div class="stack">
+      <section class="panel" data-el="transport-panel" aria-labelledby="src-title">
+        <div class="panel-head">
+          <h2 id="src-title" data-i18n="spatial.source">Fuente</h2>
+          <span class="tag" data-i18n="spatial.local">local · sin red</span>
+        </div>
+        <div class="drop" data-el="drop">
+          <label class="btn" for="file">
+            <span data-i18n="spatial.choose">Elegir archivo de audio</span>
+            <input id="file" data-el="file" class="file-input visually-hidden" type="file" accept="audio/*">
+          </label>
+          <p data-i18n="spatial.dropHint">o arrastra un WAV, AIFF, FLAC u OGG aquí (máx. 120 MB)</p>
+        </div>
+        <dl class="meta" data-el="meta" hidden></dl>
+        <div class="transport" data-el="transport" hidden>
+          <button type="button" class="btn btn-primary" data-el="play" aria-pressed="false" data-i18n="spatial.play">Reproducir</button>
+          <button type="button" class="btn" data-el="stop" data-i18n="spatial.stop">Detener</button>
+          <span class="time" data-el="time">0:00</span>
+          <input type="range" data-el="seek" min="0" max="100" value="0" step="1" data-i18n-attr="aria-label=spatial.seek">
+          <button type="button" class="btn" data-el="export" data-i18n="spatial.export">Exportar WAV</button>
+        </div>
+        <p class="note" data-policy></p>
+      </section>
+
+      <section class="panel" aria-labelledby="mon-title">
+        <div class="panel-head">
+          <h2 id="mon-title" data-i18n="spatial.monitor">Monitor</h2>
+          <span class="tag" data-i18n="meter.measured">medido</span>
+        </div>
+        <canvas class="data-canvas" data-el="spectrum" aria-hidden="true" role="presentation"></canvas>
+        <canvas class="data-canvas" data-el="wave" aria-hidden="true" role="presentation"></canvas>
+        <dl class="meta">
+          <dt data-i18n="meter.rms">RMS</dt><dd data-el="level">—</dd>
+          <dt data-i18n="meter.peak">Pico</dt><dd data-el="peak">—</dd>
+          <dt data-i18n="meter.crest">Crest factor</dt><dd data-el="crest">—</dd>
+          <dt data-i18n="meter.correlation">Correlación estéreo</dt><dd data-el="correlation">—</dd>
+        </dl>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="panel" aria-labelledby="ctl-title">
+        <div class="panel-head">
+          <h2 id="ctl-title" data-i18n="spatial.controls">Espacio</h2>
+          <span class="tag">HRTF</span>
+        </div>
+        <div data-el="controls"></div>
+        <div class="chip-row" data-el="presets" aria-label="Presets de espacio"></div>
+        <div class="chip-row">
+          <button type="button" class="chip" data-el="bypass" aria-pressed="false" data-i18n="spatial.bypass">Bypass</button>
+          <button type="button" class="chip" data-el="ab" aria-pressed="false" data-i18n="spatial.ab">A / B</button>
+        </div>
+        <p class="note" data-i18n="spatial.honest">La reverberación es una respuesta al impulso sintética, no una sala medida. La anchura estéreo es mid/side con retardo intercanal corto: suena más ancho, no contiene información que no estuviera en la señal.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="status" data-shell="status" role="status" aria-live="off"></div>
+<footer class="shell footer" data-shell="footer"></footer>
+</body>
+</html>
