@@ -1,0 +1,4 @@
+title = "Belentani Gitleaks baseline"
+
+[extend]
+useDefault = true

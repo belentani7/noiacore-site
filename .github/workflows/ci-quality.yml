@@ -1,0 +1,66 @@
+name: Static site validation and security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - name: Scan Git history for secrets
+        run: |
+          set -euo pipefail
+          go install github.com/zricethezav/gitleaks/v8@107a41827bb6698dbbff756b2300537774a1d84c
+          "$(go env GOPATH)/bin/gitleaks" git --redact --no-banner --exit-code 1 .
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+      - name: Validate tracked JavaScript modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' file; do
+            node --input-type=module --check < "$file"
+            count=$((count + 1))
+          done < <(git ls-files -z '*.js' '*.mjs')
+          test "$count" -gt 0
+          echo "Validated $count JavaScript modules"
+      - name: Validate JSON, static API and XML
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          paths = sorted(Path("i18n").glob("*.json"))
+          api = sorted(p for p in Path("api").iterdir() if p.is_file())
+          assert paths and api, "Expected translation and static API files"
+          for path in [Path("vercel.json"), *paths, *api]:
+              json.loads(path.read_text(encoding="utf-8"))
+              print("JSON OK", path)
+          for path in (Path("sitemap.xml"), Path("favicon.svg")):
+              ET.parse(path)
+              print("XML OK", path)
+          assert Path("index.html").stat().st_size > 0
+          print("Static structure checked; browser and runtime behavior are not certified.")
+          PY
