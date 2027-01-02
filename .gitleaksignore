@@ -1,0 +1,5 @@
+# Verified false positives: i18n chapter identifiers, not credentials.
+db9adfe80faeee7279be5197b69918fd2030319a:js/pages/cinema.js:generic-api-key:15
+db9adfe80faeee7279be5197b69918fd2030319a:js/pages/cinema.js:generic-api-key:16
+db9adfe80faeee7279be5197b69918fd2030319a:js/pages/cinema.js:generic-api-key:17
+db9adfe80faeee7279be5197b69918fd2030319a:js/pages/cinema.js:generic-api-key:18
