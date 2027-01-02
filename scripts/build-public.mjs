@@ -1,4 +1,4 @@
-﻿import { cp, mkdir, rm, stat, readdir } from 'node:fs/promises';
+import { cp, mkdir, rm, stat, readdir } from 'node:fs/promises';
 const files = ['index.html','404.html','about.html','engineering.html','lab.html','legal.html','privacy.html','research.html','favicon.svg','robots.txt','sitemap.xml','css','js','i18n','music','api'];
 await rm('dist',{recursive:true,force:true});
 await mkdir('dist');
